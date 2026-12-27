@@ -1,7 +1,7 @@
 # Multi-stage Dockerfile for CrowdSec Manager
 
 # Stage 1: Build frontend
-FROM node:20-alpine AS frontend-builder
+FROM node:24-alpine AS frontend-builder
 
 WORKDIR /app/web
 
@@ -18,7 +18,7 @@ COPY web/ ./
 RUN npm run build
 
 # Stage 2: Build Go backend
-FROM golang:1.27.3-alpine AS backend-builder
+FROM golang:1.27.5-alpine AS backend-builder
 
 WORKDIR /app
 
@@ -42,7 +42,7 @@ RUN CGO_ENABLED=1 GOOS=linux go build -o crowdsec-manager ./cmd/server
 FROM alpine:latest
 
 # Install runtime dependencies
-RUN apk --no-cache add ca-certificates tzdata curl
+RUN apk --no-cache upgrade && apk --no-cache add ca-certificates tzdata curl
 
 WORKDIR /app
 
@@ -57,6 +57,9 @@ COPY --from=frontend-builder /app/web/dist ./web/dist
 # file is absent the dashboard endpoints still respond — country and
 # coordinates are simply omitted.
 RUN mkdir -p /app/backups /app/logs /app/config /app/data /app/geoip
+
+# Release mode: no debug dumps of requests in the logs
+ENV GIN_MODE=release
 
 # Expose port
 EXPOSE 8080
