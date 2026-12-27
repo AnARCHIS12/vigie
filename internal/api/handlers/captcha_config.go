@@ -84,7 +84,7 @@ type captchaApplyStep struct {
 // When step is omitted, all steps run sequentially.
 func ApplyCaptchaConfig(dockerClient *docker.Client, db *database.Database, cfg *config.Config) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		dockerClient = resolveDockerClient(c, dockerClient)
+		dockerClient := resolveDockerClient(c, dockerClient)
 
 		// Load config from DB.
 		featureCfg, err := db.GetFeatureConfig("captcha")

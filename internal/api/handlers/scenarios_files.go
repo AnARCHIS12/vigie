@@ -150,7 +150,7 @@ func GetScenarioFiles(configDir string) gin.HandlerFunc {
 // DeleteScenarioFile deletes a scenario file from the host filesystem
 func DeleteScenarioFile(dockerClient *docker.Client, configDir string, cfg *config.Config) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		dockerClient = resolveDockerClient(c, dockerClient)
+		dockerClient := resolveDockerClient(c, dockerClient)
 		var req struct {
 			Filename string `json:"filename" binding:"required"`
 		}

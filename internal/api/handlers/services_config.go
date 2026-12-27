@@ -147,7 +147,7 @@ func UpdateSettings(db *database.Database) gin.HandlerFunc {
 // GetFileContent reads a file from a Docker container
 func GetFileContent(dockerClient *docker.Client, db *database.Database) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		dockerClient = resolveDockerClient(c, dockerClient)
+		dockerClient := resolveDockerClient(c, dockerClient)
 		container := c.Param("container")
 		fileType := c.Param("fileType")
 

@@ -21,7 +21,7 @@ import (
 // a FeatureDetectionResult describing what was found without modifying anything.
 func DetectCaptchaConfig(dockerClient *docker.Client, db *database.Database, cfg *config.Config) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		dockerClient = resolveDockerClient(c, dockerClient)
+		dockerClient := resolveDockerClient(c, dockerClient)
 
 		detected := map[string]interface{}{}
 		sources := map[string]bool{

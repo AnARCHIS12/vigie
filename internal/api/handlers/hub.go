@@ -244,7 +244,7 @@ func ListHubCategories() gin.HandlerFunc {
 // ListHubItems returns legacy hub list output for the browser overview page.
 func ListHubItems(dockerClient *docker.Client, cfg *config.Config) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		dockerClient = resolveDockerClient(c, dockerClient)
+		dockerClient := resolveDockerClient(c, dockerClient)
 
 		cmd := []string{"cscli", "hub", "list", "-o", "json"}
 		output, err := dockerClient.ExecCommand(cfg.CrowdsecContainerName, cmd)
@@ -278,7 +278,7 @@ func ListHubItems(dockerClient *docker.Client, cfg *config.Config) gin.HandlerFu
 // ListHubItemsByCategory lists category items using cscli.
 func ListHubItemsByCategory(dockerClient *docker.Client, cfg *config.Config) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		dockerClient = resolveDockerClient(c, dockerClient)
+		dockerClient := resolveDockerClient(c, dockerClient)
 		spec, ok := getHubCategorySpec(c.Param("category"))
 		if !ok {
 			c.JSON(http.StatusBadRequest, models.Response{Success: false, Error: "Invalid hub category"})
@@ -305,7 +305,7 @@ func ListHubItemsByCategory(dockerClient *docker.Client, cfg *config.Config) gin
 // InstallHubItemByCategory installs a hub item from structured input.
 func InstallHubItemByCategory(dockerClient *docker.Client, db *database.Database, cfg *config.Config) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		dockerClient = resolveDockerClient(c, dockerClient)
+		dockerClient := resolveDockerClient(c, dockerClient)
 		spec, ok := getHubCategorySpec(c.Param("category"))
 		if !ok {
 			c.JSON(http.StatusBadRequest, models.Response{Success: false, Error: "Invalid hub category"})
@@ -351,7 +351,7 @@ func InstallHubItemByCategory(dockerClient *docker.Client, db *database.Database
 // RemoveHubItemByCategory removes a hub item from structured input.
 func RemoveHubItemByCategory(dockerClient *docker.Client, db *database.Database, cfg *config.Config) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		dockerClient = resolveDockerClient(c, dockerClient)
+		dockerClient := resolveDockerClient(c, dockerClient)
 		spec, ok := getHubCategorySpec(c.Param("category"))
 		if !ok {
 			c.JSON(http.StatusBadRequest, models.Response{Success: false, Error: "Invalid hub category"})
@@ -397,7 +397,7 @@ func RemoveHubItemByCategory(dockerClient *docker.Client, db *database.Database,
 // ManualApplyHubYAML writes YAML to the category directory and applies when supported.
 func ManualApplyHubYAML(dockerClient *docker.Client, db *database.Database, cfg *config.Config) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		dockerClient = resolveDockerClient(c, dockerClient)
+		dockerClient := resolveDockerClient(c, dockerClient)
 		spec, ok := getHubCategorySpec(c.Param("category"))
 		if !ok {
 			c.JSON(http.StatusBadRequest, models.Response{Success: false, Error: "Invalid hub category"})
@@ -639,7 +639,7 @@ func GetHubOperationByID(db *database.Database) gin.HandlerFunc {
 // UpgradeAllHub upgrades all hub items and records the operation.
 func UpgradeAllHub(dockerClient *docker.Client, db *database.Database, cfg *config.Config) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		dockerClient = resolveDockerClient(c, dockerClient)
+		dockerClient := resolveDockerClient(c, dockerClient)
 
 		cmd := []string{"cscli", "hub", "upgrade", "-o", "json"}
 		output, err := dockerClient.ExecCommand(cfg.CrowdsecContainerName, cmd)

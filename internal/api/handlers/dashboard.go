@@ -60,7 +60,7 @@ func paginateDecisions(decisions []models.Decision, limit, offset int) []models.
 // GetDecisions retrieves CrowdSec decisions
 func GetDecisions(dockerClient *docker.Client, cfg *config.Config, ttlCache ...*cache.TTLCache) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		dockerClient = resolveDockerClient(c, dockerClient)
+		dockerClient := resolveDockerClient(c, dockerClient)
 
 		// Resolve pagination before building cache key so key includes limit/offset.
 		summary := c.Query("summary") == "true"
@@ -172,7 +172,7 @@ func GetDecisions(dockerClient *docker.Client, cfg *config.Config, ttlCache ...*
 // GetMetrics retrieves CrowdSec metrics
 func GetMetrics(dockerClient *docker.Client, cfg *config.Config, ttlCache ...*cache.TTLCache) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		dockerClient = resolveDockerClient(c, dockerClient)
+		dockerClient := resolveDockerClient(c, dockerClient)
 
 		cacheKey := "metrics"
 		if len(ttlCache) > 0 && ttlCache[0] != nil {
@@ -231,7 +231,7 @@ func GetMetrics(dockerClient *docker.Client, cfg *config.Config, ttlCache ...*ca
 // EnrollCrowdSec enrolls CrowdSec with the console
 func EnrollCrowdSec(dockerClient *docker.Client, db *database.Database, cfg *config.Config) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		dockerClient = resolveDockerClient(c, dockerClient)
+		dockerClient := resolveDockerClient(c, dockerClient)
 		var req struct {
 			EnrollmentKey  string `json:"enrollment_key" binding:"required"`
 			Name           string `json:"name"`
@@ -314,7 +314,7 @@ func EnrollCrowdSec(dockerClient *docker.Client, db *database.Database, cfg *con
 // GetCrowdSecEnrollmentStatus checks the enrollment status
 func GetCrowdSecEnrollmentStatus(dockerClient *docker.Client, cfg *config.Config) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		dockerClient = resolveDockerClient(c, dockerClient)
+		dockerClient := resolveDockerClient(c, dockerClient)
 		status, err := GetConsoleStatusHelper(dockerClient, cfg.CrowdsecContainerName)
 		if err != nil {
 			logger.Error("Failed to get console status", "error", err)
@@ -337,7 +337,7 @@ func GetCrowdSecEnrollmentStatus(dockerClient *docker.Client, cfg *config.Config
 // FinalizeCrowdSecEnrollment restarts CrowdSec and re-reads console status
 func FinalizeCrowdSecEnrollment(dockerClient *docker.Client, cfg *config.Config) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		dockerClient = resolveDockerClient(c, dockerClient)
+		dockerClient := resolveDockerClient(c, dockerClient)
 
 		logger.Info("Finalizing CrowdSec enrollment", "container", cfg.CrowdsecContainerName)
 

@@ -24,7 +24,7 @@ import (
 // GetCrowdSecLogs retrieves CrowdSec logs
 func GetCrowdSecLogs(dockerClient *docker.Client, db *database.Database, cfg *config.Config) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		dockerClient = resolveDockerClient(c, dockerClient)
+		dockerClient := resolveDockerClient(c, dockerClient)
 		if !requireLogProcessingEnabled(c, db) {
 			return
 		}
@@ -50,7 +50,7 @@ func GetCrowdSecLogs(dockerClient *docker.Client, db *database.Database, cfg *co
 // GetTraefikLogs retrieves Traefik logs from the access log file
 func GetTraefikLogs(dockerClient *docker.Client, db *database.Database, cfg *config.Config) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		dockerClient = resolveDockerClient(c, dockerClient)
+		dockerClient := resolveDockerClient(c, dockerClient)
 		if !requireLogProcessingEnabled(c, db) {
 			return
 		}
@@ -91,7 +91,7 @@ func GetTraefikLogs(dockerClient *docker.Client, db *database.Database, cfg *con
 // AnalyzeTraefikLogsAdvanced performs advanced analysis of Traefik logs
 func AnalyzeTraefikLogsAdvanced(dockerClient *docker.Client, db *database.Database, cfg *config.Config) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		dockerClient = resolveDockerClient(c, dockerClient)
+		dockerClient := resolveDockerClient(c, dockerClient)
 		if !requireLogProcessingEnabled(c, db) {
 			return
 		}
@@ -120,7 +120,7 @@ func AnalyzeTraefikLogsAdvanced(dockerClient *docker.Client, db *database.Databa
 // GetServiceLogs gets logs for any service
 func GetServiceLogs(dockerClient *docker.Client, db *database.Database) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		dockerClient = resolveDockerClient(c, dockerClient)
+		dockerClient := resolveDockerClient(c, dockerClient)
 		if !requireLogProcessingEnabled(c, db) {
 			return
 		}
@@ -155,7 +155,7 @@ func StreamLogs(dockerClient *docker.Client, db *database.Database) gin.HandlerF
 	}
 
 	return func(c *gin.Context) {
-		dockerClient = resolveDockerClient(c, dockerClient)
+		dockerClient := resolveDockerClient(c, dockerClient)
 		if !requireLogProcessingEnabled(c, db) {
 			return
 		}
@@ -277,7 +277,7 @@ func StreamLogs(dockerClient *docker.Client, db *database.Database) gin.HandlerF
 // GetStructuredLogs returns parsed, structured log entries for a container
 func GetStructuredLogs(dockerClient *docker.Client, db *database.Database, cfg *config.Config) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		dockerClient = resolveDockerClient(c, dockerClient)
+		dockerClient := resolveDockerClient(c, dockerClient)
 		if !requireLogProcessingEnabled(c, db) {
 			return
 		}

@@ -86,7 +86,7 @@ type discordApplyStep struct {
 // When step is omitted, all steps run sequentially.
 func ApplyDiscordConfig(dockerClient *docker.Client, db *database.Database, cfg *config.Config) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		dockerClient = resolveDockerClient(c, dockerClient)
+		dockerClient := resolveDockerClient(c, dockerClient)
 
 		// Load config from feature_configs table.
 		featureCfg, err := db.GetFeatureConfig("discord_notifications")

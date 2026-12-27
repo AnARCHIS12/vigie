@@ -15,7 +15,7 @@ import (
 // GetSimulationStatus gets the current simulation configuration
 func GetSimulationStatus(dockerClient *docker.Client, cfg *config.Config) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		dockerClient = resolveDockerClient(c, dockerClient)
+		dockerClient := resolveDockerClient(c, dockerClient)
 
 		cmd := []string{"cscli", "simulation", "status", "-o", "json"}
 		output, err := dockerClient.ExecCommand(cfg.CrowdsecContainerName, cmd)
@@ -50,7 +50,7 @@ func GetSimulationStatus(dockerClient *docker.Client, cfg *config.Config) gin.Ha
 // ToggleSimulation enables or disables simulation for a scenario
 func ToggleSimulation(dockerClient *docker.Client, cfg *config.Config) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		dockerClient = resolveDockerClient(c, dockerClient)
+		dockerClient := resolveDockerClient(c, dockerClient)
 
 		var req models.SimulationRequest
 		if err := c.ShouldBindJSON(&req); err != nil {

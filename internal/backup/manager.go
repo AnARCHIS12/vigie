@@ -163,6 +163,9 @@ func (m *Manager) List() ([]models.Backup, error) {
 
 // Delete deletes a backup by ID
 func (m *Manager) Delete(backupID string) error {
+	if !filepath.IsLocal(backupID) || backupID != filepath.Base(backupID) {
+		return fmt.Errorf("invalid backup id")
+	}
 	backupPath := filepath.Join(m.backupDir, backupID+".tar.gz")
 
 	if _, err := os.Stat(backupPath); os.IsNotExist(err) {
@@ -180,6 +183,9 @@ func (m *Manager) Delete(backupID string) error {
 // Restore extracts and applies a backup archive, creating a safety backup of current state first
 // Uses retry logic for reliability on file system operations
 func (m *Manager) Restore(backupID string) error {
+	if !filepath.IsLocal(backupID) || backupID != filepath.Base(backupID) {
+		return fmt.Errorf("invalid backup id")
+	}
 	backupPath := filepath.Join(m.backupDir, backupID+".tar.gz")
 
 	if _, err := os.Stat(backupPath); os.IsNotExist(err) {
@@ -493,6 +499,9 @@ func (m *Manager) extractArchive(archivePath, destDir string) error {
 			return err
 		}
 
+		if !filepath.IsLocal(header.Name) {
+			return fmt.Errorf("unsafe path in archive: %q", header.Name)
+		}
 		target := filepath.Join(destDir, header.Name)
 
 		switch header.Typeflag {

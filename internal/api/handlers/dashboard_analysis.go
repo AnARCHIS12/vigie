@@ -21,7 +21,7 @@ import (
 // GetDecisionsAnalysis retrieves CrowdSec decisions with advanced filtering
 func GetDecisionsAnalysis(dockerClient *docker.Client, cfg *config.Config, ttlCache ...*cache.TTLCache) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		dockerClient = resolveDockerClient(c, dockerClient)
+		dockerClient := resolveDockerClient(c, dockerClient)
 		cacheKey := crowdSecAnalysisCacheKey(c, "decisions")
 		if cacheStore := optionalCache(ttlCache); cacheStore != nil {
 			if cached, ok := cacheStore.Get(cacheKey); ok {

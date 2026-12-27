@@ -63,7 +63,7 @@ func restartCrowdSecContainer(dockerClient *docker.Client, cfg *config.Config) e
 // SetupCaptcha sets up Cloudflare Turnstile captcha
 func SetupCaptcha(dockerClient *docker.Client, cfg *config.Config) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		dockerClient = resolveDockerClient(c, dockerClient)
+		dockerClient := resolveDockerClient(c, dockerClient)
 		var req models.CaptchaSetupRequest
 		if err := c.ShouldBindJSON(&req); err != nil {
 			c.JSON(http.StatusBadRequest, models.Response{
@@ -165,7 +165,7 @@ func SetupCaptcha(dockerClient *docker.Client, cfg *config.Config) gin.HandlerFu
 // GetCaptchaStatus retrieves the current captcha configuration status
 func GetCaptchaStatus(dockerClient *docker.Client, db *database.Database, cfg *config.Config) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		dockerClient = resolveDockerClient(c, dockerClient)
+		dockerClient := resolveDockerClient(c, dockerClient)
 		logger.Info("Getting captcha status")
 
 		// Primary source: feature_configs database table

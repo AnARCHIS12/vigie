@@ -19,7 +19,7 @@ import (
 // GetDiscordConfig retrieves the current Discord configuration
 func GetDiscordConfig(db *database.Database, cfg *config.Config, dockerClient *docker.Client) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		dockerClient = resolveDockerClient(c, dockerClient)
+		dockerClient := resolveDockerClient(c, dockerClient)
 		settings, err := db.GetSettings()
 		if err != nil {
 			c.JSON(http.StatusInternalServerError, models.Response{
@@ -88,7 +88,7 @@ func GetDiscordConfig(db *database.Database, cfg *config.Config, dockerClient *d
 // PreviewDiscordConfig returns the raw YAML template or container config for advanced editing
 func PreviewDiscordConfig(cfg *config.Config, dockerClient *docker.Client) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		dockerClient = resolveDockerClient(c, dockerClient)
+		dockerClient := resolveDockerClient(c, dockerClient)
 		source := c.DefaultQuery("source", "default")
 
 		var yamlContent string
@@ -118,7 +118,7 @@ func PreviewDiscordConfig(cfg *config.Config, dockerClient *docker.Client) gin.H
 // UpdateDiscordConfig updates the Discord configuration
 func UpdateDiscordConfig(db *database.Database, cfg *config.Config, dockerClient *docker.Client) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		dockerClient = resolveDockerClient(c, dockerClient)
+		dockerClient := resolveDockerClient(c, dockerClient)
 		var req models.DiscordConfig
 		if err := c.ShouldBindJSON(&req); err != nil {
 			c.JSON(http.StatusBadRequest, models.Response{

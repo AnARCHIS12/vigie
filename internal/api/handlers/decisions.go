@@ -28,7 +28,7 @@ type AddDecisionRequest struct {
 // AddDecision adds a new decision via cscli
 func AddDecision(dockerClient *docker.Client, cfg *config.Config, ttlCache ...*cache.TTLCache) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		dockerClient = resolveDockerClient(c, dockerClient)
+		dockerClient := resolveDockerClient(c, dockerClient)
 		var req AddDecisionRequest
 		if err := c.ShouldBindJSON(&req); err != nil {
 			c.JSON(http.StatusBadRequest, models.Response{
@@ -103,7 +103,7 @@ func buildAddDecisionCommand(req AddDecisionRequest, normalizedDuration string) 
 // DeleteDecision deletes a decision via cscli
 func DeleteDecision(dockerClient *docker.Client, cfg *config.Config, ttlCache ...*cache.TTLCache) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		dockerClient = resolveDockerClient(c, dockerClient)
+		dockerClient := resolveDockerClient(c, dockerClient)
 
 		type DeleteDecisionRequest struct {
 			ID       string `form:"id" json:"id"`

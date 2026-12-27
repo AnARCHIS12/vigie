@@ -26,7 +26,7 @@ import (
 // ListAllowlists lists all CrowdSec allowlists
 func ListAllowlists(dockerClient *docker.Client, cfg *config.Config) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		dockerClient = resolveDockerClient(c, dockerClient)
+		dockerClient := resolveDockerClient(c, dockerClient)
 		logger.Info("Listing allowlists")
 
 		output, err := dockerClient.ExecCommand(cfg.CrowdsecContainerName, []string{"cscli", "allowlists", "list", "-o", "json"})
@@ -127,7 +127,7 @@ func ListAllowlists(dockerClient *docker.Client, cfg *config.Config) gin.Handler
 // CreateAllowlist creates a new CrowdSec allowlist
 func CreateAllowlist(dockerClient *docker.Client, cfg *config.Config) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		dockerClient = resolveDockerClient(c, dockerClient)
+		dockerClient := resolveDockerClient(c, dockerClient)
 		var req models.AllowlistCreateRequest
 		if err := c.ShouldBindJSON(&req); err != nil {
 			c.JSON(http.StatusBadRequest, models.Response{
@@ -263,7 +263,7 @@ func inspectAllowlistWithExecutor(input allowlistInspectHandlerInput) gin.Handle
 // AddAllowlistEntries adds entries to an allowlist
 func AddAllowlistEntries(dockerClient *docker.Client, cfg *config.Config) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		dockerClient = resolveDockerClient(c, dockerClient)
+		dockerClient := resolveDockerClient(c, dockerClient)
 		var req models.AllowlistAddEntriesRequest
 		if err := c.ShouldBindJSON(&req); err != nil {
 			c.JSON(http.StatusBadRequest, models.Response{
@@ -307,7 +307,7 @@ func AddAllowlistEntries(dockerClient *docker.Client, cfg *config.Config) gin.Ha
 // RemoveAllowlistEntries removes entries from an allowlist
 func RemoveAllowlistEntries(dockerClient *docker.Client, cfg *config.Config) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		dockerClient = resolveDockerClient(c, dockerClient)
+		dockerClient := resolveDockerClient(c, dockerClient)
 		var req models.AllowlistRemoveEntriesRequest
 		if err := c.ShouldBindJSON(&req); err != nil {
 			c.JSON(http.StatusBadRequest, models.Response{
@@ -342,7 +342,7 @@ func RemoveAllowlistEntries(dockerClient *docker.Client, cfg *config.Config) gin
 // DeleteAllowlist deletes an allowlist
 func DeleteAllowlist(dockerClient *docker.Client, cfg *config.Config) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		dockerClient = resolveDockerClient(c, dockerClient)
+		dockerClient := resolveDockerClient(c, dockerClient)
 		name := c.Param("name")
 		logger.Info("Deleting allowlist", "name", name)
 
@@ -470,7 +470,7 @@ func getExistingAllowlistValues(dockerClient *docker.Client, containerName, allo
 //   - skip_duplicates  – "true"/"false" (default true)  – drop entries already in allowlist
 func ImportAllowlistEntries(dockerClient *docker.Client, cfg *config.Config) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		dockerClient = resolveDockerClient(c, dockerClient)
+		dockerClient := resolveDockerClient(c, dockerClient)
 
 		allowlistName := strings.TrimSpace(c.PostForm("allowlist_name"))
 		if allowlistName == "" {

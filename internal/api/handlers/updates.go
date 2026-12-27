@@ -22,7 +22,7 @@ import (
 // CheckForUpdates checks for updates for all services
 func CheckForUpdates(dockerClient *docker.Client, cfg *config.Config) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		dockerClient = resolveDockerClient(c, dockerClient)
+		dockerClient := resolveDockerClient(c, dockerClient)
 		logger.Info("Checking for updates")
 
 		type ServiceUpdateStatus struct {
@@ -106,7 +106,7 @@ func CheckForUpdates(dockerClient *docker.Client, cfg *config.Config) gin.Handle
 // UpdateWithCrowdSec updates the stack including CrowdSec
 func UpdateWithCrowdSec(dockerClient *docker.Client, cfg *config.Config) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		dockerClient = resolveDockerClient(c, dockerClient)
+		dockerClient := resolveDockerClient(c, dockerClient)
 		var req models.UpdateRequest
 		if err := c.ShouldBindJSON(&req); err != nil {
 			c.JSON(http.StatusBadRequest, models.Response{

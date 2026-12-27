@@ -26,6 +26,10 @@ type Config struct {
 	// host, that may call the API. Empty means same-origin only.
 	CORSAllowedOrigins []string
 
+	// TrustedProxies lists reverse proxy IPs or CIDRs whose X-Forwarded-For
+	// header is believed. Empty means none.
+	TrustedProxies []string
+
 	// Docker configuration
 	DockerHost  string
 	DockerHosts string // Multi-host format: "id:endpoint,id:endpoint"
@@ -111,6 +115,7 @@ func Load() (*Config, error) {
 		LogFile:                  getEnv("LOG_FILE", "./logs/crowdsec-manager.log"),
 		APIToken:                 strings.TrimSpace(os.Getenv("API_TOKEN")),
 		CORSAllowedOrigins:       parseAllowedOrigins(os.Getenv("CORS_ALLOWED_ORIGINS")),
+		TrustedProxies:           parseAllowedOrigins(os.Getenv("TRUSTED_PROXIES")),
 		DockerHost:               getEnv("DOCKER_HOST", ""),
 		DockerHosts:              getEnv("DOCKER_HOSTS", ""),
 		ComposeFile:              getEnv("COMPOSE_FILE", "./docker-compose.yml"),

@@ -21,7 +21,7 @@ import (
 // VerifyServices verifies all services are running
 func VerifyServices(dockerClient *docker.Client, cfg *config.Config) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		dockerClient = resolveDockerClient(c, dockerClient)
+		dockerClient := resolveDockerClient(c, dockerClient)
 		logger.Info("Verifying services")
 
 		services := cfg.ServicesWithCrowdsec
@@ -49,7 +49,7 @@ func VerifyServices(dockerClient *docker.Client, cfg *config.Config) gin.Handler
 // GracefulShutdown performs graceful shutdown of services
 func GracefulShutdown(dockerClient *docker.Client, cfg *config.Config) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		dockerClient = resolveDockerClient(c, dockerClient)
+		dockerClient := resolveDockerClient(c, dockerClient)
 		logger.Info("Performing graceful shutdown")
 
 		// Shutdown in reverse order of startup (roughly)
@@ -84,7 +84,7 @@ func GracefulShutdown(dockerClient *docker.Client, cfg *config.Config) gin.Handl
 // ServiceAction performs start/stop/restart action on a service
 func ServiceAction(dockerClient *docker.Client, cfg *config.Config) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		dockerClient = resolveDockerClient(c, dockerClient)
+		dockerClient := resolveDockerClient(c, dockerClient)
 		var req models.ServiceAction
 		if err := c.ShouldBindJSON(&req); err != nil {
 			c.JSON(http.StatusBadRequest, models.Response{
@@ -161,7 +161,7 @@ func ServiceAction(dockerClient *docker.Client, cfg *config.Config) gin.HandlerF
 // CheckTraefikIntegration checks Traefik-CrowdSec integration
 func CheckTraefikIntegration(dockerClient *docker.Client, db *database.Database, cfg *config.Config) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		dockerClient = resolveDockerClient(c, dockerClient)
+		dockerClient := resolveDockerClient(c, dockerClient)
 		logger.Info("Checking Traefik integration")
 
 		integration := models.TraefikIntegration{

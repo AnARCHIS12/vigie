@@ -26,7 +26,7 @@ import (
 // SetupCustomScenarios installs custom CrowdSec scenarios
 func SetupCustomScenarios(dockerClient *docker.Client, configDir string, cfg *config.Config) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		dockerClient = resolveDockerClient(c, dockerClient)
+		dockerClient := resolveDockerClient(c, dockerClient)
 		var req models.ScenarioSetupRequest
 		if err := c.ShouldBindJSON(&req); err != nil {
 			c.JSON(http.StatusBadRequest, models.Response{
@@ -149,7 +149,7 @@ func SetupCustomScenarios(dockerClient *docker.Client, configDir string, cfg *co
 // ListScenarios lists all installed CrowdSec scenarios
 func ListScenarios(dockerClient *docker.Client, cfg *config.Config) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		dockerClient = resolveDockerClient(c, dockerClient)
+		dockerClient := resolveDockerClient(c, dockerClient)
 		logger.Info("Listing scenarios")
 
 		// Try JSON format first

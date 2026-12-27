@@ -245,7 +245,7 @@ func ReapplyDecision(dockerClient *docker.Client, cfg *config.Config) gin.Handle
 			c.JSON(http.StatusServiceUnavailable, models.Response{Success: false, Error: "history service unavailable"})
 			return
 		}
-		dockerClient = resolveDockerClient(c, dockerClient)
+		dockerClient := resolveDockerClient(c, dockerClient)
 
 		var req models.ReapplyDecisionRequest
 		if err := c.ShouldBindJSON(&req); err != nil {
@@ -339,7 +339,7 @@ func BulkReapplyDecisions(dockerClient *docker.Client, cfg *config.Config) gin.H
 			c.JSON(http.StatusServiceUnavailable, models.Response{Success: false, Error: "history service unavailable"})
 			return
 		}
-		dockerClient = resolveDockerClient(c, dockerClient)
+		dockerClient := resolveDockerClient(c, dockerClient)
 
 		var req models.BulkReapplyDecisionsRequest
 		if err := c.ShouldBindJSON(&req); err != nil {

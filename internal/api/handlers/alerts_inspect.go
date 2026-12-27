@@ -22,7 +22,7 @@ var numericIDPattern = regexp.MustCompile(`^\d+$`)
 // DeleteAlert removes a single alert by ID
 func DeleteAlert(dockerClient *docker.Client, cfg *config.Config, ttlCache ...*cache.TTLCache) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		dockerClient = resolveDockerClient(c, dockerClient)
+		dockerClient := resolveDockerClient(c, dockerClient)
 
 		alertID := c.Param("id")
 		if alertID == "" {
@@ -76,7 +76,7 @@ func DeleteAlert(dockerClient *docker.Client, cfg *config.Config, ttlCache ...*c
 // InspectAlert returns detailed alert info including events
 func InspectAlert(dockerClient *docker.Client, cfg *config.Config) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		dockerClient = resolveDockerClient(c, dockerClient)
+		dockerClient := resolveDockerClient(c, dockerClient)
 
 		alertID := c.Param("id")
 		if alertID == "" {

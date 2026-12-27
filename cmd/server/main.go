@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"fmt"
+	"io"
 	"log"
 	"net/http"
 	"os"
@@ -119,7 +120,14 @@ func main() {
 
 	// Configure HTTP router with recovery middleware and custom logger
 	router := gin.New()
-	router.Use(gin.Recovery())
+	if err := middleware.TrustProxies(router, cfg.TrustedProxies); err != nil {
+		logger.Fatal("Invalid TRUSTED_PROXIES", "error", err)
+	}
+	// Recover without dumping request headers: they carry the session cookie.
+	router.Use(gin.CustomRecoveryWithWriter(io.Discard, func(c *gin.Context, recovered any) {
+		logger.Error("Request panic", "path", c.Request.URL.Path, "error", recovered)
+		c.AbortWithStatus(http.StatusInternalServerError)
+	}))
 	router.Use(logger.GinLogger())
 
 	// Compress API responses. Large alert/decision payloads (2-3 MB JSON) were

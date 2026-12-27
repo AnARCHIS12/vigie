@@ -42,19 +42,24 @@ func originMatchesRequestHost(origin, requestHost string) bool {
 	}
 	originPort := parsed.Port()
 	if originPort == "" {
-		switch parsed.Scheme {
-		case "https":
-			originPort = "443"
-		case "http":
-			originPort = "80"
-		default:
-			originPort = ""
-		}
+		originPort = defaultPort(parsed.Scheme)
 	}
 	if hostPort == "" {
-		hostPort = originPort
+		// A Host without port means the scheme default: any other port on
+		// the same name is a different origin.
+		return parsed.Port() == "" || originPort == defaultPort(parsed.Scheme)
 	}
 	return originPort != "" && originPort == hostPort
+}
+
+func defaultPort(scheme string) string {
+	switch scheme {
+	case "https":
+		return "443"
+	case "http":
+		return "80"
+	}
+	return ""
 }
 
 func splitHostPort(hostport string) (string, string) {

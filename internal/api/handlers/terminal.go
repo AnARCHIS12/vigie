@@ -39,7 +39,7 @@ func TerminalSession(dockerClient *docker.Client, allowedOrigins []string) gin.H
 			return
 		}
 
-		dockerClient = resolveDockerClient(c, dockerClient)
+		dockerClient := resolveDockerClient(c, dockerClient)
 		containerName := c.Param("container")
 		if containerName == "" {
 			c.JSON(http.StatusBadRequest, models.Response{Success: false, Error: "container name required"})

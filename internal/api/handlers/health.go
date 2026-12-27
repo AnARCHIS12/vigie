@@ -17,7 +17,7 @@ import (
 // CheckCrowdSecHealth checks the health of the CrowdSec container and LAPI
 func CheckCrowdSecHealth(dockerClient *docker.Client, cfg *config.Config) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		dockerClient = resolveDockerClient(c, dockerClient)
+		dockerClient := resolveDockerClient(c, dockerClient)
 		logger.Info("Checking CrowdSec health")
 
 		healthCheck := models.CrowdSecHealthCheck{
@@ -125,7 +125,7 @@ func CheckCrowdSecHealth(dockerClient *docker.Client, cfg *config.Config) gin.Ha
 // CheckStackHealth checks the health of all containers in the stack
 func CheckStackHealth(dockerClient *docker.Client, cfg *config.Config) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		dockerClient = resolveDockerClient(c, dockerClient)
+		dockerClient := resolveDockerClient(c, dockerClient)
 		logger.Info("Checking stack health")
 
 		containers, allRunning := collectContainerHealth(dockerClient, cfg)
@@ -147,7 +147,7 @@ func CheckStackHealth(dockerClient *docker.Client, cfg *config.Config) gin.Handl
 // RunCompleteDiagnostics runs a complete system diagnostic
 func RunCompleteDiagnostics(dockerClient *docker.Client, db *database.Database, cfg *config.Config) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		dockerClient = resolveDockerClient(c, dockerClient)
+		dockerClient := resolveDockerClient(c, dockerClient)
 		logger.Info("Running complete diagnostics")
 
 		// Get health status

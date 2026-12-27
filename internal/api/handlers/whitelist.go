@@ -50,7 +50,7 @@ func appendToYAMLList(content, sectionKey, value string) string {
 // ViewWhitelist displays all whitelisted IPs from both CrowdSec and Traefik
 func ViewWhitelist(dockerClient *docker.Client, cfg *config.Config) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		dockerClient = resolveDockerClient(c, dockerClient)
+		dockerClient := resolveDockerClient(c, dockerClient)
 		logger.Info("Viewing whitelist")
 
 		whitelist := gin.H{
@@ -84,7 +84,7 @@ func ViewWhitelist(dockerClient *docker.Client, cfg *config.Config) gin.HandlerF
 // WhitelistCurrentIP whitelists the current public IP
 func WhitelistCurrentIP(dockerClient *docker.Client, cfg *config.Config) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		dockerClient = resolveDockerClient(c, dockerClient)
+		dockerClient := resolveDockerClient(c, dockerClient)
 		logger.Info("Whitelisting current IP")
 
 		publicIP, err := getExternalIP()
@@ -126,7 +126,7 @@ whitelist:
 // WhitelistManualIP whitelists a manually specified IP
 func WhitelistManualIP(dockerClient *docker.Client, cfg *config.Config) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		dockerClient = resolveDockerClient(c, dockerClient)
+		dockerClient := resolveDockerClient(c, dockerClient)
 		var req models.WhitelistRequest
 		if err := c.ShouldBindJSON(&req); err != nil {
 			c.JSON(http.StatusBadRequest, models.Response{
@@ -220,7 +220,7 @@ whitelist:
 // WhitelistCIDR whitelists a CIDR range
 func WhitelistCIDR(dockerClient *docker.Client, cfg *config.Config) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		dockerClient = resolveDockerClient(c, dockerClient)
+		dockerClient := resolveDockerClient(c, dockerClient)
 		var req models.WhitelistRequest
 		if err := c.ShouldBindJSON(&req); err != nil {
 			c.JSON(http.StatusBadRequest, models.Response{
