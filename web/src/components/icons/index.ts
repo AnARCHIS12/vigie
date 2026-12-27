@@ -1,1 +1,1 @@
-export { CrowdSecLogo } from './CrowdSecLogo'
+export { VigieLogo } from './VigieLogo'

@@ -1,3 +1,4 @@
+import { VigieLogo } from '@/components/icons'
 import { FormEvent, ReactNode, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { apiClient } from '@/lib/api/client'
@@ -69,6 +70,10 @@ export function ApiSessionGate({ children }: { children: ReactNode }) {
     <div className="flex min-h-screen items-center justify-center p-6">
       <Card className="w-full max-w-md">
         <CardHeader>
+          <div className="flex items-center gap-2 pb-2 text-lg font-semibold">
+            <VigieLogo className="h-7 w-7 text-primary" />
+            <span>Vigie</span>
+          </div>
           <CardTitle>Sign in</CardTitle>
           <CardDescription>
             Enter the API token configured on this server. It is kept in an HttpOnly cookie for this site only.

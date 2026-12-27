@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router-dom'
 import { cn } from '@/lib/utils'
-import { Shield } from 'lucide-react'
+import { } from 'lucide-react'
+import { VigieLogo } from '@/components/icons'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { Separator } from '@/components/ui/separator'
 import {
@@ -32,9 +33,9 @@ export default function Sidebar({ isCollapsed, onNavigate }: SidebarProps) {
       <div className={cn("flex items-center h-16 px-4 shrink-0 border-b border-sidebar-border", isCollapsed ? "justify-center" : "justify-between")}>
         {!isCollapsed && (
           <div className="flex items-center gap-2 font-semibold text-lg">
-            <Shield className="h-6 w-6 text-primary" />
+            <VigieLogo className="h-6 w-6 text-primary" />
             <div className="flex flex-col">
-              <span>CrowdSec Manager</span>
+              <span>Vigie</span>
               <Badge variant="secondary" className="text-[10px] px-1 py-0 h-5 mt-1 w-fit whitespace-nowrap">
               v{import.meta.env.VITE_APP_VERSION}
               </Badge>
@@ -42,7 +43,7 @@ export default function Sidebar({ isCollapsed, onNavigate }: SidebarProps) {
           </div>
         )}
         {isCollapsed && (
-          <Shield className="h-6 w-6 text-primary" />
+          <VigieLogo className="h-6 w-6 text-primary" />
         )}
       </div>
 
@@ -120,10 +121,10 @@ export default function Sidebar({ isCollapsed, onNavigate }: SidebarProps) {
         <Separator className="mb-3 bg-sidebar-border" />
         <div className={cn("flex items-center", isCollapsed ? "justify-center" : "justify-between gap-2")}>
           {!isCollapsed && (
-            <p className="text-[10px] text-muted-foreground text-left leading-tight shrink-0">
-              &copy; {new Date().getFullYear()} Crowdsec Manager by {' '}
+            <p className="text-[10px] text-muted-foreground text-left leading-tight min-w-0">
+              &copy; {new Date().getFullYear()} Vigie, forked from {' '}
             <a
-            href="https://forum.hhf.technology"
+            href="https://github.com/hhftechnology/crowdsec_manager"
             target="_blank"
             rel="noopener noreferrer"
             className="text-muted-foreground hover:text-foreground transition-colors"

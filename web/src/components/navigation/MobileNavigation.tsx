@@ -5,7 +5,8 @@ import { Button } from '@/components/ui/button'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
 import { navigation } from '@/layouts/navigation'
-import { Menu, Moon, Shield, Sun, X } from 'lucide-react'
+import { Menu, Moon, Sun, X } from 'lucide-react'
+import { VigieLogo } from '@/components/icons'
 import { useTheme } from '@/contexts/ThemeContext'
 
 interface MobileNavigationProps {
@@ -38,8 +39,8 @@ function MobileNavigation({ className }: MobileNavigationProps) {
           {/* Header */}
           <div className="flex items-center justify-between border-b p-4">
             <div className="flex items-center gap-2 font-semibold">
-              <Shield className="h-5 w-5 text-primary" />
-              <span>CrowdSec Manager</span>
+              <VigieLogo className="h-5 w-5 text-primary" />
+              <span>Vigie</span>
             </div>
             <Button
               variant="ghost"

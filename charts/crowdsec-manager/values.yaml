@@ -10,7 +10,7 @@ replicaCount: 1
 # Main application image
 # ---------------------------------------------------------------------------
 image:
-  repository: hhftechnology/crowdsec-manager
+  repository: ghcr.io/anarchis12/vigie
   tag: latest
   pullPolicy: Always
 
